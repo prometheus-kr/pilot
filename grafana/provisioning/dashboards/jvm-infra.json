@@ -1,0 +1,381 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 },
+      "id": 200,
+      "title": "☕ JVM Memory",
+      "type": "row"
+    },
+    {
+      "title": "Heap Memory Used",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 1 },
+      "id": 10,
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": { "drawStyle": "line", "lineInterpolation": "smooth", "fillOpacity": 30 },
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "options": { "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull"] }, "tooltip": { "mode": "multi" } },
+      "targets": [
+        {
+          "expr": "sum(jvm_memory_used_bytes{job=\"ex1\", area=\"heap\"}) by (job)",
+          "legendFormat": "ex1 used",
+          "refId": "A"
+        },
+        {
+          "expr": "sum(jvm_memory_used_bytes{job=\"ex2\", area=\"heap\"}) by (job)",
+          "legendFormat": "ex2 used",
+          "refId": "B"
+        },
+        {
+          "expr": "sum(jvm_memory_used_bytes{job=\"ex3\", area=\"heap\"}) by (job)",
+          "legendFormat": "ex3 used",
+          "refId": "C"
+        },
+        {
+          "expr": "sum(jvm_memory_max_bytes{job=\"ex1\", area=\"heap\"}) by (job)",
+          "legendFormat": "ex1 max",
+          "refId": "D"
+        }
+      ]
+    },
+    {
+      "title": "Non-Heap Memory Used",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 1 },
+      "id": 11,
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": { "drawStyle": "line", "lineInterpolation": "smooth", "fillOpacity": 20 },
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "options": { "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull"] }, "tooltip": { "mode": "multi" } },
+      "targets": [
+        {
+          "expr": "sum(jvm_memory_used_bytes{job=\"ex1\", area=\"nonheap\"}) by (job)",
+          "legendFormat": "ex1",
+          "refId": "A"
+        },
+        {
+          "expr": "sum(jvm_memory_used_bytes{job=\"ex2\", area=\"nonheap\"}) by (job)",
+          "legendFormat": "ex2",
+          "refId": "B"
+        },
+        {
+          "expr": "sum(jvm_memory_used_bytes{job=\"ex3\", area=\"nonheap\"}) by (job)",
+          "legendFormat": "ex3",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "GC Pause Time",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 1 },
+      "id": 12,
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": { "drawStyle": "bars", "fillOpacity": 50 },
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": { "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["sum"] }, "tooltip": { "mode": "multi" } },
+      "targets": [
+        {
+          "expr": "rate(jvm_gc_pause_seconds_sum{job=\"ex1\"}[1m])",
+          "legendFormat": "ex1 {{cause}} {{action}}",
+          "refId": "A"
+        },
+        {
+          "expr": "rate(jvm_gc_pause_seconds_sum{job=\"ex2\"}[1m])",
+          "legendFormat": "ex2 {{cause}} {{action}}",
+          "refId": "B"
+        },
+        {
+          "expr": "rate(jvm_gc_pause_seconds_sum{job=\"ex3\"}[1m])",
+          "legendFormat": "ex3 {{cause}} {{action}}",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 9 },
+      "id": 201,
+      "title": "🧵 JVM Threads",
+      "type": "row"
+    },
+    {
+      "title": "Live Threads",
+      "type": "timeseries",
+      "gridPos": { "h": 7, "w": 8, "x": 0, "y": 10 },
+      "id": 13,
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": { "drawStyle": "line", "lineInterpolation": "smooth", "fillOpacity": 15 },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": { "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull"] }, "tooltip": { "mode": "multi" } },
+      "targets": [
+        { "expr": "jvm_threads_live_threads{job=\"ex1\"}", "legendFormat": "ex1", "refId": "A" },
+        { "expr": "jvm_threads_live_threads{job=\"ex2\"}", "legendFormat": "ex2", "refId": "B" },
+        { "expr": "jvm_threads_live_threads{job=\"ex3\"}", "legendFormat": "ex3", "refId": "C" }
+      ]
+    },
+    {
+      "title": "Thread States (ex1)",
+      "type": "piechart",
+      "gridPos": { "h": 7, "w": 8, "x": 8, "y": 10 },
+      "id": 14,
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" } }, "overrides": [] },
+      "options": { "legend": { "displayMode": "table", "placement": "right" }, "tooltip": { "mode": "multi" }, "pieType": "donut" },
+      "targets": [
+        { "expr": "jvm_threads_states_threads{job=\"ex1\"}", "legendFormat": "{{state}}", "refId": "A", "instant": true }
+      ]
+    },
+    {
+      "title": "GC Overhead (%)",
+      "type": "gauge",
+      "gridPos": { "h": 7, "w": 8, "x": 16, "y": 10 },
+      "id": 15,
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "max": 1,
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "yellow", "value": 0.05 }, { "color": "red", "value": 0.15 }] }
+        },
+        "overrides": []
+      },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [
+        { "expr": "jvm_gc_overhead{job=\"ex1\"}", "legendFormat": "ex1", "refId": "A" },
+        { "expr": "jvm_gc_overhead{job=\"ex2\"}", "legendFormat": "ex2", "refId": "B" },
+        { "expr": "jvm_gc_overhead{job=\"ex3\"}", "legendFormat": "ex3", "refId": "C" }
+      ]
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 17 },
+      "id": 202,
+      "title": "🗄️ Database (HikariCP)",
+      "type": "row"
+    },
+    {
+      "title": "DB Active Connections",
+      "type": "timeseries",
+      "gridPos": { "h": 7, "w": 8, "x": 0, "y": 18 },
+      "id": 20,
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": { "drawStyle": "line", "lineInterpolation": "smooth", "fillOpacity": 20 },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": { "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "max"] }, "tooltip": { "mode": "multi" } },
+      "targets": [
+        { "expr": "hikaricp_connections_active{job=\"ex1\"}", "legendFormat": "ex1 active", "refId": "A" },
+        { "expr": "hikaricp_connections_active{job=\"ex2\"}", "legendFormat": "ex2 active", "refId": "B" },
+        { "expr": "hikaricp_connections_active{job=\"ex3\"}", "legendFormat": "ex3 active", "refId": "C" },
+        { "expr": "hikaricp_connections_idle{job=\"ex1\"}", "legendFormat": "ex1 idle", "refId": "D" },
+        { "expr": "hikaricp_connections_idle{job=\"ex2\"}", "legendFormat": "ex2 idle", "refId": "E" },
+        { "expr": "hikaricp_connections_idle{job=\"ex3\"}", "legendFormat": "ex3 idle", "refId": "F" }
+      ]
+    },
+    {
+      "title": "DB Connection Acquire Time",
+      "type": "timeseries",
+      "gridPos": { "h": 7, "w": 8, "x": 8, "y": 18 },
+      "id": 21,
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": { "drawStyle": "line", "lineInterpolation": "smooth", "fillOpacity": 10 },
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": { "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["mean", "max"] }, "tooltip": { "mode": "multi" } },
+      "targets": [
+        { "expr": "hikaricp_connections_acquire_seconds_max{job=\"ex1\"}", "legendFormat": "ex1 max", "refId": "A" },
+        { "expr": "hikaricp_connections_acquire_seconds_max{job=\"ex2\"}", "legendFormat": "ex2 max", "refId": "B" },
+        { "expr": "hikaricp_connections_acquire_seconds_max{job=\"ex3\"}", "legendFormat": "ex3 max", "refId": "C" }
+      ]
+    },
+    {
+      "title": "DB Connection Pending / Timeout",
+      "type": "timeseries",
+      "gridPos": { "h": 7, "w": 8, "x": 16, "y": 18 },
+      "id": 22,
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": { "drawStyle": "line", "lineInterpolation": "smooth", "fillOpacity": 10 },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": { "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull"] }, "tooltip": { "mode": "multi" } },
+      "targets": [
+        { "expr": "hikaricp_connections_pending{job=\"ex1\"}", "legendFormat": "ex1 pending", "refId": "A" },
+        { "expr": "hikaricp_connections_pending{job=\"ex2\"}", "legendFormat": "ex2 pending", "refId": "B" },
+        { "expr": "hikaricp_connections_pending{job=\"ex3\"}", "legendFormat": "ex3 pending", "refId": "C" },
+        { "expr": "rate(hikaricp_connections_timeout_total{job=\"ex1\"}[1m])", "legendFormat": "ex1 timeout/s", "refId": "D" },
+        { "expr": "rate(hikaricp_connections_timeout_total{job=\"ex2\"}[1m])", "legendFormat": "ex2 timeout/s", "refId": "E" },
+        { "expr": "rate(hikaricp_connections_timeout_total{job=\"ex3\"}[1m])", "legendFormat": "ex3 timeout/s", "refId": "F" }
+      ]
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 25 },
+      "id": 203,
+      "title": "📨 Kafka Consumer",
+      "type": "row"
+    },
+    {
+      "title": "Kafka Consumer - Records Consumed / sec",
+      "type": "timeseries",
+      "gridPos": { "h": 7, "w": 12, "x": 0, "y": 26 },
+      "id": 30,
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": { "drawStyle": "line", "lineInterpolation": "smooth", "fillOpacity": 20 },
+          "unit": "cps"
+        },
+        "overrides": []
+      },
+      "options": { "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["mean", "max"] }, "tooltip": { "mode": "multi" } },
+      "targets": [
+        { "expr": "rate(kafka_consumer_fetch_manager_records_consumed_total{job=\"ex1\"}[1m])", "legendFormat": "ex1", "refId": "A" },
+        { "expr": "rate(kafka_consumer_fetch_manager_records_consumed_total{job=\"ex2\"}[1m])", "legendFormat": "ex2", "refId": "B" },
+        { "expr": "rate(kafka_consumer_fetch_manager_records_consumed_total{job=\"ex3\"}[1m])", "legendFormat": "ex3", "refId": "C" }
+      ]
+    },
+    {
+      "title": "Kafka Consumer - Lag (Assigned Partitions)",
+      "type": "stat",
+      "gridPos": { "h": 7, "w": 12, "x": 12, "y": 26 },
+      "id": 31,
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "yellow", "value": 100 }, { "color": "red", "value": 1000 }] }
+        },
+        "overrides": []
+      },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "background", "textMode": "auto" },
+      "targets": [
+        { "expr": "kafka_consumer_coordinator_assigned_partitions{job=\"ex1\"}", "legendFormat": "ex1 partitions", "refId": "A" },
+        { "expr": "kafka_consumer_coordinator_assigned_partitions{job=\"ex2\"}", "legendFormat": "ex2 partitions", "refId": "B" },
+        { "expr": "kafka_consumer_coordinator_assigned_partitions{job=\"ex3\"}", "legendFormat": "ex3 partitions", "refId": "C" }
+      ]
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 33 },
+      "id": 204,
+      "title": "🏥 Service Health",
+      "type": "row"
+    },
+    {
+      "title": "Service Up/Down",
+      "type": "stat",
+      "gridPos": { "h": 5, "w": 8, "x": 0, "y": 34 },
+      "id": 40,
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [{ "type": "value", "options": { "1": { "text": "UP", "color": "green" }, "0": { "text": "DOWN", "color": "red" } } }],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "green", "value": 1 }] }
+        },
+        "overrides": []
+      },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "background", "textMode": "auto", "graphMode": "none" },
+      "targets": [
+        { "expr": "up{job=\"ex1\"}", "legendFormat": "ex1", "refId": "A" },
+        { "expr": "up{job=\"ex2\"}", "legendFormat": "ex2", "refId": "B" },
+        { "expr": "up{job=\"ex3\"}", "legendFormat": "ex3", "refId": "C" }
+      ]
+    },
+    {
+      "title": "Application Start Time",
+      "type": "stat",
+      "gridPos": { "h": 5, "w": 8, "x": 8, "y": 34 },
+      "id": 41,
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "unit": "s", "decimals": 2 },
+        "overrides": []
+      },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "value", "textMode": "auto", "graphMode": "none" },
+      "targets": [
+        { "expr": "application_started_time_seconds{job=\"ex1\"}", "legendFormat": "ex1", "refId": "A" },
+        { "expr": "application_started_time_seconds{job=\"ex2\"}", "legendFormat": "ex2", "refId": "B" },
+        { "expr": "application_started_time_seconds{job=\"ex3\"}", "legendFormat": "ex3", "refId": "C" }
+      ]
+    },
+    {
+      "title": "Disk Free Space",
+      "type": "gauge",
+      "gridPos": { "h": 5, "w": 8, "x": 16, "y": 34 },
+      "id": 42,
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "yellow", "value": 1073741824 }, { "color": "green", "value": 5368709120 }] }
+        },
+        "overrides": []
+      },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [
+        { "expr": "disk_free_bytes{job=\"ex1\"}", "legendFormat": "ex1", "refId": "A" },
+        { "expr": "disk_free_bytes{job=\"ex2\"}", "legendFormat": "ex2", "refId": "B" },
+        { "expr": "disk_free_bytes{job=\"ex3\"}", "legendFormat": "ex3", "refId": "C" }
+      ]
+    }
+  ],
+  "refresh": "10s",
+  "schemaVersion": 39,
+  "tags": ["microservices", "jvm", "infrastructure"],
+  "templating": { "list": [] },
+  "time": { "from": "now-30m", "to": "now" },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "Microservices - JVM & Infrastructure",
+  "uid": "ms-jvm-infra",
+  "version": 1
+}

@@ -1,0 +1,11 @@
+target/
+.idea/
+*.iml
+.git/
+.gitignore
+*.md
+docker-compose.yml
+prometheus/
+grafana/
+vault/
+mysql/

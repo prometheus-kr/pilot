@@ -1,0 +1,19 @@
+# Build output
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Maven wrapper (jar is tracked, but download cache is not)
+.mvn/wrapper/maven-wrapper.jar
+
+# Environment
+.env
+*.log
